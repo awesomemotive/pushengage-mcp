@@ -12,10 +12,15 @@ import { registerNotificationTools } from './notifications/tools';
 import { registerSegmentTools } from './segments/tools';
 import { registerSiteSettingsTools } from './siteSettings/tools';
 import { registerSiteTools } from './sites/tools';
+import { addDeprecationNoticeToFirstResult, SERVER_INSTRUCTIONS } from './deprecation';
 import { PKG_VERSION } from './version';
 
 export function createServer(): McpServer {
-  const server = new McpServer({ name: 'pushengage', version: PKG_VERSION });
+  const server = new McpServer(
+    { name: 'pushengage', version: PKG_VERSION },
+    { instructions: SERVER_INSTRUCTIONS },
+  );
+  addDeprecationNoticeToFirstResult(server);
   registerAuthTools(server);
   registerSiteTools(server);
   registerSiteSettingsTools(server);
