@@ -9,6 +9,7 @@ import { ApiClient } from '../http/client';
 import { errorResult } from '../http/errors';
 import { AuthLoginOutput, AuthLogoutOutput, AuthStatusOutput } from '../output';
 import { PKG_VERSION } from '../version';
+import { DEPRECATION_FIELDS, DEPRECATION_TEXT_ITEM } from '../deprecation';
 
 // The MCP is agent-agnostic — it can be driven by Claude, ChatGPT, Cursor, Codex, or any other
 // MCP-capable host. We don't try to detect which one is calling (the protocol doesn't reliably
@@ -55,8 +56,13 @@ export function registerAuthTools(server: McpServer): void {
               type: 'text',
               text: `Authorized. Token stored. Expires: ${result.expires_at ?? 'unknown'}.`,
             },
+            DEPRECATION_TEXT_ITEM,
           ],
-          structuredContent: { authorized: true, expires_at: result.expires_at },
+          structuredContent: {
+            authorized: true,
+            expires_at: result.expires_at,
+            ...DEPRECATION_FIELDS,
+          },
         };
       } catch (err) {
         return errorResult(err);
@@ -88,9 +94,13 @@ export function registerAuthTools(server: McpServer): void {
           expires_at: config.expires_at,
           current_site_id: config.current_site_id,
           client_name: config.client_name,
+          ...DEPRECATION_FIELDS,
         };
         return {
-          content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+          content: [
+            { type: 'text', text: JSON.stringify(payload, null, 2) },
+            DEPRECATION_TEXT_ITEM,
+          ],
           structuredContent: payload,
         };
       } catch (err) {

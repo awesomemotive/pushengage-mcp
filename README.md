@@ -4,6 +4,24 @@
 
 > Manage your [PushEngage](https://www.pushengage.com/) account from any AI assistant, in plain language.
 
+> [!WARNING]
+> **This package is deprecated.** Use the hosted PushEngage MCP server instead: `https://mcp.pushengage.com/mcp`. There is nothing to install, no Node.js, and you sign in through your browser. This local server still works in 1.3.0 but will stop working in a future release. See [Switch to the hosted server](#switch-to-the-hosted-server).
+
+## Switch to the hosted server
+
+1. Remove the `pushengage` entry that runs `npx @pushengage/mcp` from your client's MCP config (or uninstall the `.mcpb` bundle in Claude Desktop).
+2. Add the hosted server:
+   - **Claude (web and desktop):** Settings → Connectors → Add custom connector, URL `https://mcp.pushengage.com/mcp`.
+   - **Claude Code:** `claude mcp add --transport http pushengage https://mcp.pushengage.com/mcp`
+   - **Cursor:** in `~/.cursor/mcp.json`, `{"mcpServers": {"pushengage": {"url": "https://mcp.pushengage.com/mcp"}}}`
+   - **VS Code:** in `.vscode/mcp.json`, `{"servers": {"pushengage": {"type": "http", "url": "https://mcp.pushengage.com/mcp"}}}`
+   - **Other clients:** add `https://mcp.pushengage.com/mcp` as a remote (Streamable HTTP) MCP server.
+3. The first time you use it, your browser opens the PushEngage sign-in and consent page. Approve it and the tools are ready. You can see and revoke connections under **Connected Apps** on your PushEngage account profile page.
+
+Step-by-step setup for each client: [PushEngage API docs: AI agents](https://www.pushengage.com/api/ai-agents/).
+
+The rest of this README describes the deprecated local server.
+
 
 
 [PushEngage](https://www.pushengage.com/) is a push notification platform for web push, mobile app push, WhatsApp, and on-site chat widgets, used to grow subscribers and recover revenue (cart abandonment, price drops, back-in-stock, and more).
@@ -14,6 +32,7 @@ You log in once through your browser; the assistant then acts on your behalf aga
 
 ## Contents
 
+- [Switch to the hosted server](#switch-to-the-hosted-server)
 - [What you can do](#what-you-can-do)
 - [Requirements](#requirements)
 - [Install](#install)

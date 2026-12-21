@@ -2,6 +2,18 @@
 
 All notable changes to `@pushengage/mcp` are documented in this file.
 
+## [1.3.0] - 2026-12-21
+
+### Deprecated
+
+- **This package is deprecated in favour of the hosted PushEngage MCP server at `https://mcp.pushengage.com/mcp`.** Add it as a remote MCP server in your client and sign in through your browser; there is nothing to install. Setup for each client is in the README ("Switch to the hosted server") and at https://www.pushengage.com/api/ai-agents/. Every tool keeps working in 1.3.0; a future release will stop serving tools.
+
+### Added
+
+- The server's `instructions` (sent to the client when it connects) say the package is deprecated and how to switch, and ask the assistant to tell the user once.
+- The first tool result of each session ends with the same notice. Later results in that session are unchanged.
+- `pushengage_auth_status` and `pushengage_auth_login` always carry the notice, plus `deprecated`, `replacement_url` and `setup_guide_url` fields in their structured output.
+
 ## [1.2.0] - 2026-11-18
 
 ### Added

@@ -31,9 +31,16 @@ function paginatedOutput(itemsKey: string) {
 }
 
 // ---- auth --------------------------------------------------------------------
+/** Present on auth_login and auth_status results: this local server is deprecated. */
+const deprecationShape = {
+  deprecated: z.boolean(),
+  replacement_url: z.string(),
+  setup_guide_url: z.string(),
+};
 export const AuthLoginOutput = looseOutput({
   authorized: z.boolean(),
   expires_at: z.string(),
+  ...deprecationShape,
 });
 export const AuthStatusOutput = looseOutput({
   authenticated: z.boolean(),
@@ -42,6 +49,7 @@ export const AuthStatusOutput = looseOutput({
   expires_at: z.string(),
   current_site_id: z.number(),
   client_name: z.string(),
+  ...deprecationShape,
 });
 export const AuthLogoutOutput = looseOutput({
   status: z.string(),

@@ -2,19 +2,19 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.awesomemotive/pushengage-mcp",
   "title": "PushEngage",
-  "description": "Send push notifications, build audiences, and view campaign analytics from PushEngage.",
+  "description": "Deprecated: use the hosted PushEngage MCP server at https://mcp.pushengage.com/mcp instead.",
   "repository": {
     "url": "https://github.com/awesomemotive/pushengage-mcp",
     "source": "github"
   },
-  "version": "1.2.0",
+  "version": "1.3.0",
   "websiteUrl": "https://www.pushengage.com",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@pushengage/mcp",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

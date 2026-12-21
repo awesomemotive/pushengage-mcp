@@ -45,7 +45,16 @@
           "authorized": {
             "type": "boolean"
           },
+          "deprecated": {
+            "type": "boolean"
+          },
           "expires_at": {
+            "type": "string"
+          },
+          "replacement_url": {
+            "type": "string"
+          },
+          "setup_guide_url": {
             "type": "string"
           }
         },
@@ -87,7 +96,16 @@
           "dashboard_url": {
             "type": "string"
           },
+          "deprecated": {
+            "type": "boolean"
+          },
           "expires_at": {
+            "type": "string"
+          },
+          "replacement_url": {
+            "type": "string"
+          },
+          "setup_guide_url": {
             "type": "string"
           }
         },
@@ -3909,5 +3927,5 @@
       "title": "List chat widgets"
     }
   ],
-  "version": "1.2.0"
+  "version": "1.3.0"
 }
